@@ -1,0 +1,78 @@
+<div class="servicios-container">
+  <!-- Header -->
+  <div class="page-header">
+    <h1>Nuestros Servicios</h1>
+    <p>Profesionalismo y calidad en cada puntada</p>
+  </div>
+
+  <!-- Filtros de Categorías -->
+  <div class="filtros">
+    <button *ngFor="let categoria of categorias"
+            (click)="filtrarServicios(categoria)"
+            class="filtro-btn"
+            [class.active]="categoriaSeleccionada === categoria">
+      {{ getNombreCategoria(categoria) }}
+    </button>
+  </div>
+
+  <!-- Grid de Servicios -->
+  <div class="servicios-grid">
+    <mat-card *ngFor="let servicio of serviciosFiltrados" class="servicio-card">
+      <mat-card-header>
+        <div class="card-header-top">
+          <mat-icon class="servicio-icon">dry_cleaning</mat-icon>
+          <span class="categoria-badge">{{ getNombreCategoria(servicio.categoria) }}</span>
+        </div>
+      </mat-card-header>
+
+      <mat-card-title>{{ servicio.nombre }}</mat-card-title>
+
+      <mat-card-content>
+        <p class="descripcion">{{ servicio.descripcion }}</p>
+
+        <div *ngIf="servicio.detalles" class="detalles-section">
+          <h4>Detalles del servicio:</h4>
+          <p>{{ servicio.detalles }}</p>
+        </div>
+
+        <div class="info-row">
+          <span class="info-item">
+            <mat-icon>schedule</mat-icon>
+            <strong>Tiempo:</strong> {{ servicio.tiempoEntrega }}
+          </span>
+        </div>
+
+        <div *ngIf="servicio.precioEstimado" class="info-row">
+          <span class="info-item price">
+            <mat-icon>attach_money</mat-icon>
+            <strong>Desde:</strong> ${{ servicio.precioEstimado }}
+          </span>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <a routerLink="/presupuesto" mat-stroked-button color="primary">
+          Solicitar Presupuesto
+        </a>
+        <a routerLink="/reservas" mat-stroked-button>
+          Reservar
+        </a>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <!-- Mensaje si no hay servicios -->
+  <div *ngIf="serviciosFiltrados.length === 0" class="no-servicios">
+    <mat-icon>info</mat-icon>
+    <p>No hay servicios disponibles en esta categoría</p>
+  </div>
+
+  <!-- Sección CTA -->
+  <section class="servicio-cta">
+    <h2>¿No encontraste lo que buscas?</h2>
+    <p>Contáctanos para consultar sobre servicios especiales o personalizados</p>
+    <a routerLink="/contacto" mat-raised-button color="primary">
+      Contactar
+    </a>
+  </section>
+</div>

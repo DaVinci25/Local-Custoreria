@@ -1,0 +1,77 @@
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Sección Información -->
+    <div class="footer-section">
+      <h3>{{ nombreTaller }}</h3>
+      <p class="description">
+        Tu taller de confianza para arreglos, reparaciones y confección de prendas de calidad.
+      </p>
+      <div class="contact-info">
+        <p>
+          <mat-icon>location_on</mat-icon>
+          {{ direccion }}
+        </p>
+        <p>
+          <mat-icon>phone</mat-icon>
+          <a href="javascript:void(0)" (click)="llamar()" class="contact-link">{{ telefono }}</a>
+        </p>
+        <p>
+          <mat-icon>email</mat-icon>
+          <a href="javascript:void(0)" (click)="abrirEmail()" class="contact-link">{{ email }}</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Sección Horarios -->
+    <div class="footer-section">
+      <h3>Horario de Atención</h3>
+      <div class="horarios">
+        <div class="horario-item">
+          <span class="dia">Lunes - Viernes:</span>
+          <span class="hora">{{ horarios.lunes }}</span>
+        </div>
+        <div class="horario-item">
+          <span class="dia">Sábado:</span>
+          <span class="hora">{{ horarios.sabado }}</span>
+        </div>
+        <div class="horario-item">
+          <span class="dia">Domingo:</span>
+          <span class="hora">{{ horarios.domingo }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección Redes Sociales -->
+    <div class="footer-section">
+      <h3>Síguenos</h3>
+      <div class="social-links">
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" title="Instagram">
+          <mat-icon>photo_camera</mat-icon>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link" title="Facebook">
+          <mat-icon>public</mat-icon>
+        </a>
+        <a href="https://wa.me/34600123456" target="_blank" rel="noopener" class="social-link whatsapp" title="WhatsApp">
+          <mat-icon>chat</mat-icon>
+        </a>
+      </div>
+    </div>
+
+    <!-- Sección Enlaces útiles -->
+    <div class="footer-section">
+      <h3>Enlaces Útiles</h3>
+      <ul class="footer-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="footer-bottom">
+    <p>&copy; {{ anioActual }} {{ nombreTaller }}. Todos los derechos reservados.</p>
+    <p class="design-by">Diseñado con <mat-icon class="heart">favorite</mat-icon> para ti</p>
+  </div>
+</footer>

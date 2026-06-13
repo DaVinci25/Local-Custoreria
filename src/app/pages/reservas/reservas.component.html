@@ -1,0 +1,155 @@
+<div class="reservas-container">
+  <!-- Header -->
+  <div class="page-header">
+    <h1>Reservar Cita</h1>
+    <p>Selecciona la fecha y hora que mejor se adapte a ti</p>
+  </div>
+
+  <!-- Formulario -->
+  <div class="formulario-wrapper">
+    <mat-card class="formulario-card">
+      <mat-card-header>
+        <mat-icon class="form-icon">event_available</mat-icon>
+        <mat-card-title>Información de la Cita</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="reservarCita()">
+          <!-- Nombre -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Nombre completo</mat-label>
+            <input matInput formControlName="nombre" type="text">
+            <mat-error *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched">
+              {{ getErrorMessage('Nombre') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Email -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Correo electrónico</mat-label>
+            <input matInput formControlName="email" type="email">
+            <mat-error *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+              {{ getErrorMessage('Email') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Teléfono -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Teléfono</mat-label>
+            <input matInput formControlName="telefono" type="tel" placeholder="+34 600 123 456">
+            <mat-error *ngIf="form.get('telefono')?.invalid && form.get('telefono')?.touched">
+              {{ getErrorMessage('Teléfono') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Tipo de Servicio -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Tipo de servicio</mat-label>
+            <mat-select formControlName="tipoServicio">
+              <mat-option *ngFor="let servicio of servicios" [value]="servicio.nombre">
+                {{ servicio.nombre }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="form.get('tipoServicio')?.invalid && form.get('tipoServicio')?.touched">
+              Selecciona un servicio
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Fecha -->
+          <div class="fecha-hora-row">
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Fecha</mat-label>
+              <input matInput [matDatepicker]="picker" formControlName="fecha" readonly>
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+              <mat-error *ngIf="form.get('fecha')?.invalid && form.get('fecha')?.touched">
+                Selecciona una fecha
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Hora -->
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Hora</mat-label>
+              <mat-select formControlName="hora">
+                <mat-option *ngFor="let horario of horarios" [value]="horario">
+                  {{ horario }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="form.get('hora')?.invalid && form.get('hora')?.touched">
+                Selecciona una hora
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- Descripción -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Descripción de la cita</mat-label>
+            <textarea matInput 
+                      formControlName="descripcion" 
+                      rows="4"
+                      placeholder="Cuéntanos sobre el arreglo que necesitas"></textarea>
+            <mat-error *ngIf="form.get('descripcion')?.invalid && form.get('descripcion')?.touched">
+              {{ getErrorMessage('Descripción') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Términos -->
+          <div class="terminos">
+            <mat-checkbox formControlName="aceptoTerminos">
+              Acepto los términos y condiciones
+            </mat-checkbox>
+            <mat-error *ngIf="form.get('aceptoTerminos')?.invalid && form.get('aceptoTerminos')?.touched"
+                       class="error-message">
+              Debes aceptar los términos
+            </mat-error>
+          </div>
+
+          <!-- Botones -->
+          <div class="form-actions">
+            <button mat-raised-button color="primary" type="submit" [disabled]="cargando">
+              <mat-icon *ngIf="!cargando">calendar_today</mat-icon>
+              <span *ngIf="!cargando">Reservar Cita</span>
+              <span *ngIf="cargando">Reservando...</span>
+            </button>
+            <button mat-stroked-button type="button" (click)="form.reset()">
+              <mat-icon>refresh</mat-icon>
+              Limpiar
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Información -->
+    <div class="info-adicional">
+      <mat-card>
+        <mat-card-header>
+          <mat-icon class="info-icon">schedule</mat-icon>
+          <mat-card-title>Horario del Taller</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="horario-info">
+            <p><strong>Lunes a Viernes:</strong> 09:00 - 17:00</p>
+            <p><strong>Sábado:</strong> 10:00 - 14:00</p>
+            <p><strong>Domingo:</strong> Cerrado</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header>
+          <mat-icon class="info-icon">info</mat-icon>
+          <mat-card-title>Información</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <ul>
+            <li>Se puede reservar con mínimo 24 horas de anticipación</li>
+            <li>Confirmaremos tu cita por email</li>
+            <li>Si necesitas cambiar la cita, avísanos con 24h de anticipación</li>
+            <li>Primera cita: toma de medidas (30-45 min)</li>
+          </ul>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

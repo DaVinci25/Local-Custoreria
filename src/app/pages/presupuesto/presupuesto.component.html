@@ -1,0 +1,138 @@
+<div class="presupuesto-container">
+  <!-- Header -->
+  <div class="page-header">
+    <h1>Solicitar Presupuesto</h1>
+    <p>Completa el formulario y nos pondremos en contacto contigo</p>
+  </div>
+
+  <!-- Formulario -->
+  <div class="formulario-wrapper">
+    <mat-card class="formulario-card">
+      <mat-card-header>
+        <mat-icon class="form-icon">receipt_long</mat-icon>
+        <mat-card-title>Información del Presupuesto</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="enviarPresupuesto()">
+          <!-- Nombre -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Nombre completo</mat-label>
+            <input matInput formControlName="nombre" type="text">
+            <mat-error *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched">
+              {{ getErrorMessage('Nombre') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Email -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Correo electrónico</mat-label>
+            <input matInput formControlName="email" type="email">
+            <mat-error *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+              {{ getErrorMessage('Email') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Teléfono -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Teléfono</mat-label>
+            <input matInput formControlName="telefono" type="tel" placeholder="+34 600 123 456">
+            <mat-error *ngIf="form.get('telefono')?.invalid && form.get('telefono')?.touched">
+              {{ getErrorMessage('Teléfono') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Tipo de Prenda -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Tipo de prenda</mat-label>
+            <mat-select formControlName="tipoPrenda">
+              <mat-option *ngFor="let tipo of tiposPrendas" [value]="tipo">
+                {{ tipo }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="form.get('tipoPrenda')?.invalid && form.get('tipoPrenda')?.touched">
+              Selecciona un tipo de prenda
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Descripción del Arreglo -->
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Descripción del arreglo necesario</mat-label>
+            <textarea matInput 
+                      formControlName="descripcionArreglo" 
+                      rows="6"
+                      placeholder="Describe en detalle qué necesitas: ajustar, cambiar cremallera, etc."></textarea>
+            <mat-error *ngIf="form.get('descripcionArreglo')?.invalid && form.get('descripcionArreglo')?.touched">
+              {{ getErrorMessage('Descripción') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Foto -->
+          <div class="foto-upload">
+            <label class="upload-label">
+              <mat-icon>cloud_upload</mat-icon>
+              <span>Subir foto (opcional)</span>
+              <input type="file" 
+                     accept="image/*" 
+                     (change)="onFotoSeleccionada($event)"
+                     class="file-input">
+            </label>
+            <p class="file-info" *ngIf="fotoSeleccionada">
+              ✓ {{ fotoSeleccionada.name }}
+            </p>
+          </div>
+
+          <!-- Términos -->
+          <div class="terminos">
+            <mat-checkbox formControlName="aceptoTerminos" class="checkbox">
+              Acepto los términos y condiciones y autorizo el contacto
+            </mat-checkbox>
+            <mat-error *ngIf="form.get('aceptoTerminos')?.invalid && form.get('aceptoTerminos')?.touched"
+                       class="error-message">
+              Debes aceptar los términos y condiciones
+            </mat-error>
+          </div>
+
+          <!-- Botones -->
+          <div class="form-actions">
+            <button mat-raised-button color="primary" type="submit" [disabled]="cargando">
+              <mat-icon *ngIf="!cargando">send</mat-icon>
+              <span *ngIf="!cargando">Enviar Presupuesto</span>
+              <span *ngIf="cargando">Enviando...</span>
+            </button>
+            <button mat-stroked-button type="button" (click)="form.reset()">
+              <mat-icon>refresh</mat-icon>
+              Limpiar
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Información adicional -->
+    <div class="info-adicional">
+      <mat-card>
+        <mat-card-header>
+          <mat-icon class="info-icon">info</mat-icon>
+          <mat-card-title>¿Qué esperar?</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <ul>
+            <li>
+              <strong>Recepción:</strong> Tu solicitud se registrará en nuestro sistema
+            </li>
+            <li>
+              <strong>Revisión:</strong> Revisaremos tu solicitud en el próximo día hábil
+            </li>
+            <li>
+              <strong>Contacto:</strong> Te llamaremos o enviaremos un email con el presupuesto
+            </li>
+            <li>
+              <strong>Confirmación:</strong> Una vez aceptes, agendaremos tu cita
+            </li>
+          </ul>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

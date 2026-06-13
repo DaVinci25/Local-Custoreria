@@ -1,0 +1,75 @@
+<div class="galeria-container">
+  <!-- Header -->
+  <div class="page-header">
+    <h1>Galería de Trabajos</h1>
+    <p>Mira algunos de nuestros proyectos realizados</p>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filtros">
+    <button *ngFor="let categoria of categorias"
+            (click)="filtrarImagenes(categoria)"
+            class="filtro-btn"
+            [class.active]="categoriaSeleccionada === categoria">
+      {{ getNombreCategoria(categoria) }}
+    </button>
+  </div>
+
+  <!-- Grid de Mosaico -->
+  <div class="galeria-grid">
+    <div *ngFor="let imagen of imagenesFiltradas" 
+         class="galeria-item"
+         (click)="abrirLightbox(imagen)">
+      <img [src]="imagen.url" [alt]="imagen.titulo" class="galeria-img">
+      <div class="galeria-info">
+        <h3>{{ imagen.titulo }}</h3>
+        <p>{{ imagen.descripcion }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div *ngIf="imagenSeleccionada" class="lightbox" (click)="cerrarLightbox()">
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="cerrarLightbox()" mat-icon-button>
+        <mat-icon>close</mat-icon>
+      </button>
+
+      <div class="lightbox-images">
+        <button class="nav-btn prev" (click)="imagenAnterior()" mat-icon-button [disabled]="imagenesFiltradas.indexOf(imagenSeleccionada!) === 0">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <div class="main-image">
+          <img [src]="imagenSeleccionada.url" [alt]="imagenSeleccionada.titulo">
+        </div>
+
+        <button class="nav-btn next" (click)="siguienteImagen()" mat-icon-button [disabled]="imagenesFiltradas.indexOf(imagenSeleccionada!) === imagenesFiltradas.length - 1">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+
+      <div class="lightbox-info">
+        <h2>{{ imagenSeleccionada.titulo }}</h2>
+        <p>{{ imagenSeleccionada.descripcion }}</p>
+        
+        <div *ngIf="imagenSeleccionada.urlAntes" class="antes-despues">
+          <h4>Antes del arreglo:</h4>
+          <img [src]="imagenSeleccionada.urlAntes" [alt]="'Antes - ' + imagenSeleccionada.titulo" class="before-img">
+        </div>
+
+        <p class="fecha">{{ imagenSeleccionada.fecha | date: 'dd/MM/yyyy' }}</p>
+      </div>
+
+      <div class="lightbox-counter">
+        {{ imagenesFiltradas.indexOf(imagenSeleccionada) + 1 }} / {{ imagenesFiltradas.length }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Mensaje si no hay imágenes -->
+  <div *ngIf="imagenesFiltradas.length === 0" class="no-imagenes">
+    <mat-icon>image_not_supported</mat-icon>
+    <p>No hay imágenes disponibles en esta categoría</p>
+  </div>
+</div>

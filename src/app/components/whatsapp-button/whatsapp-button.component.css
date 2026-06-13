@@ -1,0 +1,60 @@
+/* Botón Flotante WhatsApp */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: #25d366 !important;
+  color: white !important;
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.5);
+  z-index: 999;
+  animation: float 3s ease-in-out infinite, pop-in 0.5s ease-out;
+  border-radius: 50%;
+}
+
+.whatsapp-btn:hover {
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.7);
+  transform: scale(1.12);
+}
+
+.whatsapp-btn mat-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  color: white;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 599px) {
+  .whatsapp-btn {
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  .whatsapp-btn mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+}

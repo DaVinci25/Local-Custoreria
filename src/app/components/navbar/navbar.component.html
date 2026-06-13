@@ -1,0 +1,83 @@
+<header>
+  <mat-toolbar color="primary" class="navbar">
+    <div class="navbar-content">
+      <!-- Logo / Nombre del taller -->
+      <div class="navbar-brand">
+        <a routerLink="/" class="brand-link">
+          <mat-icon class="brand-icon">tailwind</mat-icon>
+          <span class="brand-name">{{ nombreTaller }}</span>
+        </a>
+      </div>
+
+      <!-- Menú para escritorio -->
+      <nav class="navbar-menu-desktop">
+        <a routerLink="/" 
+           routerLinkActive="active" 
+           [routerLinkActiveOptions]="{ exact: true }"
+           class="nav-link">Inicio</a>
+        <a routerLink="/servicios" 
+           routerLinkActive="active" 
+           class="nav-link">Servicios</a>
+        <a routerLink="/galeria" 
+           routerLinkActive="active" 
+           class="nav-link">Galería</a>
+        <a routerLink="/contacto" 
+           routerLinkActive="active" 
+           class="nav-link">Contacto</a>
+      </nav>
+
+      <!-- Botones de acción para escritorio -->
+      <div class="navbar-actions-desktop">
+        <a routerLink="/presupuesto" 
+           mat-raised-button 
+           color="accent" 
+           class="cta-button">
+          <mat-icon>receipt</mat-icon>
+          Presupuesto
+        </a>
+        <a routerLink="/reservas" 
+           mat-raised-button 
+           class="cta-button-secondary">
+          <mat-icon>calendar_today</mat-icon>
+          Reservar
+        </a>
+      </div>
+
+      <!-- Botón hamburguesa para móvil -->
+      <button mat-icon-button 
+              class="navbar-toggle" 
+              (click)="toggleMenu()"
+              aria-label="Abrir menú">
+        <mat-icon *ngIf="!isMenuOpen">menu</mat-icon>
+        <mat-icon *ngIf="isMenuOpen">close</mat-icon>
+      </button>
+    </div>
+
+    <!-- Menú móvil -->
+    <nav *ngIf="isMenuOpen" class="navbar-menu-mobile">
+      <a routerLink="/" 
+         routerLinkActive="active" 
+         [routerLinkActiveOptions]="{ exact: true }"
+         (click)="closeMenu()"
+         class="nav-link-mobile">Inicio</a>
+      <a routerLink="/servicios" 
+         routerLinkActive="active" 
+         (click)="closeMenu()"
+         class="nav-link-mobile">Servicios</a>
+      <a routerLink="/galeria" 
+         routerLinkActive="active" 
+         (click)="closeMenu()"
+         class="nav-link-mobile">Galería</a>
+      <a routerLink="/presupuesto" 
+         (click)="closeMenu()"
+         class="nav-link-mobile">Solicitar Presupuesto</a>
+      <a routerLink="/reservas" 
+         (click)="closeMenu()"
+         class="nav-link-mobile">Reservar Cita</a>
+      <a routerLink="/contacto" 
+         routerLinkActive="active" 
+         (click)="closeMenu()"
+         class="nav-link-mobile">Contacto</a>
+    </nav>
+  </mat-toolbar>
+</header>

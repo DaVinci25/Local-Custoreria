@@ -1,0 +1,132 @@
+<div class="inicio-container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">{{ nombreTaller }}</h1>
+      <p class="hero-subtitle">Tu taller de confianza para arreglos, reparaciones y confección de prendas de calidad</p>
+      <div class="hero-actions">
+        <a routerLink="/presupuesto" mat-raised-button color="accent" class="hero-btn">
+          <mat-icon>receipt</mat-icon>
+          Solicitar Presupuesto
+        </a>
+        <a routerLink="/reservas" mat-raised-button class="hero-btn-secondary">
+          <mat-icon>calendar_today</mat-icon>
+          Reservar Cita
+        </a>
+      </div>
+    </div>
+    <div class="hero-background">
+      <img src="https://images.unsplash.com/photo-1556821552-3a63c7d2956b?w=800&h=600&fit=crop" 
+           alt="Taller de costura" 
+           class="hero-image">
+    </div>
+  </section>
+
+  <!-- Sección de Servicios Destacados -->
+  <section class="servicios-destacados">
+    <div class="section-header">
+      <h2>Nuestros Servicios</h2>
+      <p>Servicios profesionales de costura y arreglos</p>
+    </div>
+
+    <div class="servicios-grid">
+      <mat-card *ngFor="let servicio of serviciosDestacados" class="servicio-card">
+        <mat-card-header>
+          <mat-icon class="servicio-icon">dry_cleaning</mat-icon>
+          <mat-card-title>{{ servicio.nombre }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="servicio-descripcion">{{ servicio.descripcion }}</p>
+          <div class="servicio-detalles">
+            <span class="tiempo">
+              <mat-icon>schedule</mat-icon>
+              {{ servicio.tiempoEntrega }}
+            </span>
+            <span *ngIf="servicio.precioEstimado" class="precio">
+              <mat-icon>attach_money</mat-icon>
+              Desde ${{ servicio.precioEstimado }}
+            </span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="servicios-cta">
+      <a routerLink="/servicios" mat-raised-button color="primary">
+        Ver Todos los Servicios
+      </a>
+    </div>
+  </section>
+
+  <!-- Sección de Trabajos Recientes -->
+  <section class="trabajos-recientes">
+    <div class="section-header">
+      <h2>Trabajos Recientes</h2>
+      <p>Mira algunos de nuestros proyectos más recientes</p>
+    </div>
+
+    <div class="galeria-preview">
+      <div *ngFor="let imagen of imagenesRecientes" class="galeria-item">
+        <img [src]="imagen.url" [alt]="imagen.titulo" class="galeria-img">
+        <div class="galeria-overlay">
+          <h3>{{ imagen.titulo }}</h3>
+          <p>{{ imagen.descripcion }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="galeria-cta">
+      <a routerLink="/galeria" mat-raised-button color="primary">
+        Ver Galería Completa
+      </a>
+    </div>
+  </section>
+
+  <!-- Sección de Por qué elegirnos -->
+  <section class="por-que-elegirnos">
+    <div class="section-header">
+      <h2>¿Por Qué Elegirnos?</h2>
+      <p>Razones para confiar en nosotros</p>
+    </div>
+
+    <div class="beneficios-grid">
+      <div class="beneficio-card">
+        <mat-icon class="beneficio-icon">verified</mat-icon>
+        <h3>Calidad Garantizada</h3>
+        <p>Trabajo meticuloso con atención a cada detalle, usando las mejores técnicas de costura.</p>
+      </div>
+
+      <div class="beneficio-card">
+        <mat-icon class="beneficio-icon">schedule</mat-icon>
+        <h3>Entrega Rápida</h3>
+        <p>Cumplimos con los tiempos de entrega acordados sin sacrificar la calidad.</p>
+      </div>
+
+      <div class="beneficio-card">
+        <mat-icon class="beneficio-icon">thumb_up</mat-icon>
+        <h3>Atención Personal</h3>
+        <p>Escuchamos tus necesidades y personalizamos cada servicio para satisfacerte.</p>
+      </div>
+
+      <div class="beneficio-card">
+        <mat-icon class="beneficio-icon">trending_up</mat-icon>
+        <h3>Experiencia</h3>
+        <p>Más de 15 años de experiencia en arreglos, reparaciones y confección de prendas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección CTA Final -->
+  <section class="cta-final">
+    <h2>¿Tienes una prenda que necesita atención?</h2>
+    <p>Contáctanos hoy mismo para conocer cómo podemos ayudarte</p>
+    <div class="cta-buttons">
+      <a routerLink="/presupuesto" mat-raised-button color="accent" class="cta-btn">
+        Solicitar Presupuesto
+      </a>
+      <a routerLink="/contacto" mat-raised-button class="cta-btn-secondary">
+        Contactar
+      </a>
+    </div>
+  </section>
+</div>

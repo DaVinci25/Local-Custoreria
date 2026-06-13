@@ -1,0 +1,335 @@
+/* Página de Contacto */
+
+.contacto-container {
+  min-height: 100vh;
+  background-color: #f5f3f0;
+  padding-bottom: 2rem;
+}
+
+/* Header */
+.page-header {
+  background: linear-gradient(135deg, #6d3410 0%, #4a2408 100%);
+  color: #f5f3f0;
+  padding: 3rem 2rem;
+  text-align: center;
+  border-bottom: 3px solid #c9a227;
+}
+
+.page-header h1 {
+  font-size: 2.75rem;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+
+.page-header p {
+  font-size: 1.15rem;
+  opacity: 0.95;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Contenido Principal */
+.contacto-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Formulario */
+.formulario-seccion {
+  display: flex;
+}
+
+.contacto-card {
+  width: 100%;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.contacto-card mat-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  border-bottom: 2px solid #f5f3f0;
+}
+
+.card-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+  color: #6d3410;
+}
+
+.contacto-card mat-card-title {
+  font-size: 1.4rem;
+  color: #4a2408;
+  margin: 0;
+  font-weight: 700;
+}
+
+.contacto-card mat-card-content {
+  padding: 2rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-field {
+  width: 100%;
+}
+
+form button {
+  padding: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background-color: #c9a227;
+  color: #1a1a1a;
+}
+
+/* Información */
+.info-seccion {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.info-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #d4af37;
+  transition: all 0.3s ease;
+}
+
+.info-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.info-card mat-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.info-card mat-card-title {
+  font-size: 1.1rem;
+  color: #333;
+  margin: 0;
+}
+
+.info-card mat-card-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.info-card p {
+  margin: 0;
+  color: #666;
+  line-height: 1.6;
+}
+
+.info-card button {
+  align-self: flex-start;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.whatsapp-card {
+  border-left-color: #25d366;
+}
+
+.whatsapp-card button {
+  background-color: #25d366 !important;
+  color: white !important;
+  width: 100%;
+  justify-content: center;
+}
+
+.whatsapp-card button:hover {
+  background-color: #1fb555 !important;
+}
+
+/* Horarios */
+.horarios {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.horario-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.horario-item:last-child {
+  border-bottom: none;
+}
+
+.dia {
+  font-weight: 500;
+  color: #333;
+}
+
+.hora {
+  color: #d4af37;
+  font-weight: 600;
+}
+
+/* Mapa */
+.mapa-seccion {
+  padding: 2rem;
+  background-color: white;
+  margin: 2rem;
+  border-radius: 8px;
+}
+
+.mapa-placeholder {
+  width: 100%;
+  height: 400px;
+  background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border: 2px dashed #ccc;
+}
+
+.mapa-placeholder mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #999;
+}
+
+.mapa-placeholder p {
+  color: #999;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.mapa-placeholder a {
+  padding: 0.75rem 1.5rem;
+}
+
+/* FAQ */
+.faq-seccion {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.faq-seccion h2 {
+  font-size: 2rem;
+  color: #333;
+  text-align: center;
+  margin: 0 0 2rem 0;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.faq-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border-top: 3px solid #d4af37;
+}
+
+.faq-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+.faq-card mat-card-title {
+  font-size: 1.1rem;
+  color: #333;
+  padding: 1.5rem 1.5rem 0;
+  margin-bottom: 0.5rem;
+}
+
+.faq-card mat-card-content {
+  padding: 0 1.5rem 1.5rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .contacto-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .info-seccion {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .contacto-container {
+    padding: 0;
+  }
+
+  .page-header {
+    padding: 2rem 1rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .contacto-content {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .info-seccion {
+    grid-template-columns: 1fr;
+  }
+
+  .mapa-seccion {
+    padding: 1rem;
+    margin: 1rem;
+  }
+
+  .mapa-placeholder {
+    height: 250px;
+  }
+
+  .faq-seccion {
+    padding: 1rem;
+  }
+
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+}

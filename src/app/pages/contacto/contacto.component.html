@@ -1,0 +1,207 @@
+<div class="contacto-container">
+  <!-- Header -->
+  <div class="page-header">
+    <h1>Contacto</h1>
+    <p>Ponte en contacto con nosotros</p>
+  </div>
+
+  <!-- Contenido Principal -->
+  <div class="contacto-content">
+    <!-- Formulario de Contacto -->
+    <div class="formulario-seccion">
+      <mat-card class="contacto-card">
+        <mat-card-header>
+          <mat-icon class="card-icon">mail_outline</mat-icon>
+          <mat-card-title>Envíanos un Mensaje</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+          <form [formGroup]="form" (ngSubmit)="enviarMensaje()">
+            <!-- Nombre -->
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Nombre</mat-label>
+              <input matInput formControlName="nombre" type="text">
+              <mat-error *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched">
+                {{ getErrorMessage('Nombre') }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Email -->
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Correo electrónico</mat-label>
+              <input matInput formControlName="email" type="email">
+              <mat-error *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+                {{ getErrorMessage('Email') }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Asunto -->
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Asunto</mat-label>
+              <input matInput formControlName="asunto" type="text">
+              <mat-error *ngIf="form.get('asunto')?.invalid && form.get('asunto')?.touched">
+                {{ getErrorMessage('Asunto') }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Mensaje -->
+            <mat-form-field appearance="outline" class="form-field">
+              <mat-label>Mensaje</mat-label>
+              <textarea matInput 
+                        formControlName="mensaje" 
+                        rows="6"
+                        placeholder="Escribe tu mensaje aquí..."></textarea>
+              <mat-error *ngIf="form.get('mensaje')?.invalid && form.get('mensaje')?.touched">
+                {{ getErrorMessage('Mensaje') }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Botón -->
+            <button mat-raised-button color="primary" type="submit" [disabled]="cargando">
+              <mat-icon *ngIf="!cargando">send</mat-icon>
+              <span *ngIf="!cargando">Enviar Mensaje</span>
+              <span *ngIf="cargando">Enviando...</span>
+            </button>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Información de Contacto -->
+    <div class="info-seccion">
+      <!-- Ubicación -->
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-icon class="card-icon">location_on</mat-icon>
+          <mat-card-title>Ubicación</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ direccion }}</p>
+          <a href="https://maps.google.com/" target="_blank" mat-stroked-button>
+            <mat-icon>map</mat-icon>
+            Ver en Mapa
+          </a>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Teléfono -->
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-icon class="card-icon">phone</mat-icon>
+          <mat-card-title>Teléfono</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ telefono }}</p>
+          <button (click)="llamar()" mat-stroked-button>
+            <mat-icon>call</mat-icon>
+            Llamar
+          </button>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Email -->
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-icon class="card-icon">email</mat-icon>
+          <mat-card-title>Email</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ email }}</p>
+          <button (click)="abrirEmail()" mat-stroked-button>
+            <mat-icon>mail</mat-icon>
+            Enviar Email
+          </button>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- WhatsApp -->
+      <mat-card class="info-card whatsapp-card">
+        <mat-card-header>
+          <mat-icon class="card-icon">chat</mat-icon>
+          <mat-card-title>WhatsApp</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>Atención rápida por WhatsApp</p>
+          <button (click)="abrirWhatsApp()" mat-raised-button>
+            <mat-icon>chat_bubble</mat-icon>
+            Escribir WhatsApp
+          </button>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Horarios -->
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-icon class="card-icon">schedule</mat-icon>
+          <mat-card-title>Horarios</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="horarios">
+            <div class="horario-item">
+              <span class="dia">Lunes - Viernes:</span>
+              <span class="hora">{{ horarios.lunes }}</span>
+            </div>
+            <div class="horario-item">
+              <span class="dia">Sábado:</span>
+              <span class="hora">{{ horarios.sabado }}</span>
+            </div>
+            <div class="horario-item">
+              <span class="dia">Domingo:</span>
+              <span class="hora">{{ horarios.domingo }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Mapa -->
+  <div class="mapa-seccion">
+    <div class="mapa-placeholder">
+      <mat-icon>location_on</mat-icon>
+      <p>Aquí iría un mapa integrado con Google Maps o Leaflet</p>
+      <a href="https://maps.google.com/" target="_blank" mat-raised-button>
+        <mat-icon>map</mat-icon>
+        Abrir Mapa
+      </a>
+    </div>
+  </div>
+
+  <!-- FAQ / Preguntas Frecuentes -->
+  <section class="faq-seccion">
+    <h2>Preguntas Frecuentes</h2>
+    <div class="faq-grid">
+      <mat-card class="faq-card">
+        <mat-card-title>¿Cuál es el tiempo de entrega?</mat-card-title>
+        <mat-card-content>
+          Depende del servicio, pero generalmente oscila entre 3 a 20 días hábiles.
+          Los arreglos simples pueden completarse más rápido.
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="faq-card">
+        <mat-card-title>¿Aceptan cambios después de comenzar?</mat-card-title>
+        <mat-card-content>
+          Sí, siempre que nos avises con anticipación. Contacta con nosotros lo antes
+          posible si necesitas hacer cambios.
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="faq-card">
+        <mat-card-title>¿Cuál es el precio de los servicios?</mat-card-title>
+        <mat-card-content>
+          Los precios varían según el tipo de servicio y la complejidad. Envíanos
+          fotos y descripción para un presupuesto exacto.
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="faq-card">
+        <mat-card-title>¿Pueden trabajar con tejidos especiales?</mat-card-title>
+        <mat-card-content>
+          Por supuesto, contamos con experiencia en diversos tejidos y materiales.
+          Consulta si tienes una prenda delicada.
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </section>
+</div>
